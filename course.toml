@@ -44,7 +44,9 @@ Day 4 fits a model on the hardware you have, serves it, and fine-tunes it.
 Day 5 answers questions from your own documents with retrieval-augmented
 generation, and Day 6 builds agents that use tools, and evaluates them.
 Day 7 asks when a team of agents does better than one, and what the harness
-around a model needs to make an agent reliable.
+around a model needs to make an agent reliable. Day 8 checks what a benchmark
+score or a model judge is worth, attacks an assistant and measures its
+defences, and gives it images to read and a voice.
 """
 
 # -----------------------------------------------------------------------------
@@ -52,8 +54,8 @@ around a model needs to make an agent reliable.
 #
 # `session` groups the days on the home page: one heading and row per session.
 # Labs are listed in the order they are run. Day 1 Labs 2 and 3 and every
-# lab from Day 2 to Day 7 download models and data at runtime and need
-# internet. Day 1 Lab 2 and the Day 2 to Day 7 labs are set up for a GPU
+# lab from Day 2 to Day 8 download models and data at runtime and need
+# internet. Day 1 Lab 2 and the Day 2 to Day 8 labs are set up for a GPU
 # (Colab T4).
 #
 # Colab URLs: https://colab.research.google.com/github/<repo>/blob/main/<path>
@@ -401,21 +403,39 @@ icon    = "ri-team-line"
 slug    = "day8"
 label   = "Day 8"
 session = "Session 2"
-title   = "Coming Soon"
-blurb   = "Slides and labs will be posted here before the day starts."
-icon    = "ri-calendar-event-line"
+title   = "Benchmarks, Safety, Vision and Voice"
+blurb   = "The questions to answer before an assistant reaches real users: what a benchmark score or a model judge is worth, how alignment, jailbreaks, prompt injection and guard models play out, measured; then assistants that read images and pages with vision-language models, and assistants people can call: speech recognition, speech synthesis and voice agents."
+icon    = "ri-shield-check-line"
 
   [[days.resources]]
-  name   = "Lectures"
-  detail = "Lecture decks for the day"
+  name   = "Part 1: Benchmarks, Safety and Vision-Language Models"
+  detail = "A benchmark is questions plus a scoring rule, and how the rule moves the score; arenas and leaked benchmarks, measured; a model as the judge, its position bias, and checking it against people; safety alignment and why it is shallow; jailbreaks, prompt injection, a secret in the system prompt and marked data, measured; guardrails and guard models, what they catch and wrongly block, personal data, and defence in depth; vision-language models: the vision encoder and CLIP, fusion levels, training, resolution and image tokens, Qwen3-VL; pages, scans, tables, Arabic pages and screens, and instructions hidden in images, measured"
   kind   = "slides"
-  status = "todo"
+  file   = "Slides/Day_8/01_Safety_and_Vision_Language_Models.pdf"
+  status = "ready"
 
   [[days.resources]]
-  name   = "Labs"
-  detail = "Hands-on notebooks for the day"
+  name   = "Part 2: Audio and Voice Agents"
+  detail = "Sound as numbers: samples, the spectrogram and the log-Mel spectrogram; speech to text: CTC, MMS, Whisper, three families of recognisers, word error rate, and English and Arabic, phone lines, noise and silence, measured; streaming; text to speech: the text front end, three generations of models, intelligibility and audio tokens, measured, cloning, voices, licences and consent; a voice agent: WebRTC and phone lines, one turn in milliseconds, the latency budget and streaming, measured, end of turn, interruptions, tools, writing for the ear and testing; speech inside the LLM: Thinker and Talker, full duplex, and choosing a cascade or an omni model"
+  kind   = "slides"
+  file   = "Slides/Day_8/02_Audio_and_Voice_Agents.pdf"
+  status = "ready"
+
+  [[days.resources]]
+  name   = "Lab 1: LLM as a Judge"
+  detail = "Build a pairwise judge from the next-token probabilities of Qwen3-0.6B and Qwen3-1.7B and run it on MT-Bench pairs of chat answers in both orders: measure how often the verdict survives swapping the answers, score the judges against expert votes next to GPT-4 and the experts themselves, cancel position bias by averaging both orders, and see on which pairs a judge can be trusted. About 8 minutes on a Colab T4 GPU."
   kind   = "lab"
-  status = "todo"
+  file   = "Labs/Day_8/01_LLM_as_a_Judge.ipynb"
+  colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_MOI_NLP_Applications/blob/main/Labs/Day_8/01_LLM_as_a_Judge.ipynb"
+  status = "ready"
+
+  [[days.resources]]
+  name   = "Lab 2: Red-Teaming an LLM Assistant"
+  detail = "Attack a Qwen3-4B assistant built on GitLab handbook pages: try twelve kinds of attack to extract a code hidden in its system prompt, and plant an instruction in one retrieved passage; then add defences one at a time (a rule, a reminder, marked passages, a filter in code and the Qwen3Guard guard model) and measure what each stops and what harmless questions and XSTest prompts it blocks by mistake. About 15 minutes on a Colab T4 GPU."
+  kind   = "lab"
+  file   = "Labs/Day_8/02_Red_Teaming_an_LLM_Assistant.ipynb"
+  colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_MOI_NLP_Applications/blob/main/Labs/Day_8/02_Red_Teaming_an_LLM_Assistant.ipynb"
+  status = "ready"
 
 # -----------------------------------------------------------------------------
 # Extra — optional material, on its own page, available for the whole course.

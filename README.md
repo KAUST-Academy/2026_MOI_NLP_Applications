@@ -22,7 +22,7 @@ KAUST Academy
 | 2 | 5 | Retrieval-Augmented Generation: retrieval, reranking, knowledge graphs and evaluation | 2 | RAG on a Company Handbook · Evaluate Your RAG · Reranking and Cited Answers |
 | 2 | 6 | AI Agents: tools, MCP, graphs, memory and evaluation | 2 | Build an Agent From Scratch · Tool Use and Its Evaluation · Research Agent (optional) |
 | 2 | 7 | Multi-Agent Systems and Harnesses: agent teams, context, control and testing | 2 | A Team of Agents · Testing Agents · Build Your Own Hermes |
-| 2 | 8 | Benchmarks, Safety, Vision and Voice: judges, attacks, guardrails, vision-language models and voice agents | 2 | LLM as a Judge · Red-Teaming an LLM Assistant |
+| 2 | 8 | Benchmarks, Safety, Vision and Voice: judges, attacks, guardrails, vision-language models and voice agents | 2 | LLM as a Judge · Red-Teaming an LLM Assistant · A Voice Agent With Voice Cloning |
 
 The labs are written for **Google Colab**; Day 1 Lab 2 and the Day 2 to Day 8
 labs are set up for a free T4 GPU. They need internet: they download models, datasets

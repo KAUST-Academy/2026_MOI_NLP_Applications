@@ -437,6 +437,14 @@ icon    = "ri-shield-check-line"
   colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_MOI_NLP_Applications/blob/main/Labs/Day_8/02_Red_Teaming_an_LLM_Assistant.ipynb"
   status = "ready"
 
+  [[days.resources]]
+  name   = "Lab 3: A Voice Agent With Voice Cloning"
+  detail = "Build a voice agent that hears a question, answers it from GitLab handbook pages and speaks the answer in a cloned voice: transcribe LibriSpeech clips with Whisper large-v3-turbo and score the word error rate; clone a voice from ten seconds of audio in two ways with Qwen3-TTS and measure how close each clone is with a speaker-verification model; join Whisper, Qwen3-1.7B and the cloned voice into one agent, time every stage of a turn, and see how speaking the first sentence early shortens the wait. Record your own voice and question to try it yourself. About 15 minutes on a Colab T4 GPU."
+  kind   = "lab"
+  file   = "Labs/Day_8/03_Voice_Agent_with_Voice_Cloning.ipynb"
+  colab  = "https://colab.research.google.com/github/KAUST-Academy/2026_MOI_NLP_Applications/blob/main/Labs/Day_8/03_Voice_Agent_with_Voice_Cloning.ipynb"
+  status = "ready"
+
 # -----------------------------------------------------------------------------
 # Extra — optional material, on its own page, available for the whole course.
 # Drop a file in Extra/, add an [[extra]] block and set `file`.
